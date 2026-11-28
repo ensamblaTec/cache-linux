@@ -1,0 +1,12 @@
+/target
+/telemetry_data
+*.json
+!memory_tcn_model.json
+.env
+.env.*
+!.env.example
+*.log
+*.log.gz
+*.bak
+.git.broken.bak
+.DS_Store

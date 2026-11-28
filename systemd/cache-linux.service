@@ -1,0 +1,33 @@
+[Unit]
+Description=Cache-Linux: Autonomous Memory & Page Cache Optimizer
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/var/lib/cache-linux
+StateDirectory=cache-linux
+ExecStart=/usr/local/bin/cache-linux --daemon --auto-tune --storage-dir /var/lib/cache-linux/telemetry --model-path /var/lib/cache-linux/memory_tcn_model.json
+Restart=always
+RestartSec=5
+LimitNOFILE=65535
+StandardOutput=journal
+StandardError=journal
+
+# Privilege & Filesystem Hardening (aligned with KernelActuator::has_kernel_tuning_privilege)
+# ProtectKernelTunables must stay disabled so /proc/sys/vm/* remains writable.
+CapabilityBoundingSet=CAP_SYS_ADMIN CAP_DAC_OVERRIDE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+ReadWritePaths=/proc/sys/vm /var/lib/cache-linux
+
+[Install]
+WantedBy=multi-user.target
